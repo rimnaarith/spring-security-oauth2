@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: spring-oauth2-postgres
+    restart: unless-stopped
+    ports:
+      - "5439:5432" # maps host port 5439 to container port 5432
+    environment:
+      POSTGRES_USER: abc168
+      POSTGRES_PASSWORD: abc168!!
+      POSTGRES_DB: my_db
+    volumes:
+      - spring-oauth2-postgres-data:/var/lib/postgresql/data
+    networks:
+      - spring-oauth2-network
+  pgadmin:
+    image: dpage/pgadmin4:9.6.0
+    container_name: spring-oauth2-pgadmin4
+    restart: unless-stopped
+    ports:
+      - "9090:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: rimnaarith@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: 123
+    depends_on:
+      - db
+    volumes:
+      - spring-oauth2-pgadmin-data:/var/lib/pgadmin
+    networks:
+      - spring-oauth2-network
+
+
+volumes:
+  spring-oauth2-postgres-data:
+    name:  spring-oauth2-postgres-data
+  spring-oauth2-pgadmin-data:
+    name: spring-oauth2-pgadmin-data
+
+networks:
+  spring-oauth2-network:
+    name: spring-oauth2-network
+    driver: bridge

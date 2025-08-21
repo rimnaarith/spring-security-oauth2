@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html
+    lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex item-center justify-center py-16">
+    <div class="bg-white text-gray-500 max-w-96 mx-4 md:p-6 p-4 text-left text-sm rounded-xl shadow-[0px_0px_10px_0px] shadow-black/10">
+        <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Create an account</h2>
+        <div th:if="${errorMessage}" class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+            </svg>
+            <span class="sr-only">Info</span>
+            <div>
+                <span th:text="${errorMessage}"></span>
+            </div>
+        </div>
+        <form th:action="@{/signup}" method="POST" th:object="${dto}">
+            <input required autocomplete="" th:field="*{name}" id="name" name="name" class="w-full bg-transparent border my-3 border-gray-500/30 outline-none rounded-full py-2.5 px-4" type="text" placeholder="Enter your name" >
+            <div th:if="${#fields.hasErrors('name')}" style="color:red;"
+                 th:errors="*{name}">Name error</div>
+            <input required th:field="*{username}" id="username" name="username" class="w-full bg-transparent border mb-3 border-gray-500/30 outline-none rounded-full py-2.5 px-4" type="text" placeholder="Enter your username" >
+            <div th:if="${#fields.hasErrors('username')}" style="color:red;"
+                 th:errors="*{username}">Username error</div>
+            <input required th:field="*{password}" id="password" name="password" class="w-full bg-transparent border mt-1 border-gray-500/30 outline-none rounded-full py-2.5 px-4" type="password" placeholder="Enter your password" >
+            <div th:if="${#fields.hasErrors('password')}" style="color:red;"
+                 th:errors="*{password}">Password error</div>
+            <button type="submit" class="w-full mb-3 mt-6 bg-indigo-500 py-2.5 rounded-full text-white cursor-pointer">Sign up</button>
+        </form>
+        <p class="text-center mt-4">Don’t have an account? <a href="/login" class="text-blue-500 underline">Login</a></p>
+    </div>
+</body>
+</html>
+</html>
